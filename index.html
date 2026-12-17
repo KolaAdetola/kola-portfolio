@@ -606,6 +606,9 @@ footer a:hover{color:var(--saffron)}
   /* Edit these once and the contact area fills in. Empty values stay hidden. */
   var CONFIG={email:"kolawoleadetola630@gmail.com",whatsapp:"https://wa.me/2348144376914",linkedin:"https://www.linkedin.com/in/kolawole-adetola/",github:"https://github.com/KolaAdetola",cv:"https://drive.google.com/file/d/1vqWU3YQeAIAWJNfCP5iqfP-JSmBz32nz/view?usp=sharing"};
 
+  /* FormSubmit alias: hides the real address from bots */
+  var FORM_ID="e4a6c44aa0f0943cd78524ceb116e85f";
+
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -695,7 +698,7 @@ footer a:hover{color:var(--saffron)}
     var data={name:n,contact:ct,looking_for:ty,message:ms,_subject:'New brief from '+n+' (portfolio)',_template:'table'};
     if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct))data._replyto=ct;
     btn.disabled=true;btn.textContent='Sending…';note.textContent='Sending your brief…';
-    fetch('https://formsubmit.co/ajax/'+CONFIG.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+    fetch('https://formsubmit.co/ajax/'+FORM_ID,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'Send failed');return j})})
       .then(function(){
         say('Brief sent. Thank you!');note.textContent='Sent. I\'ll get back to you soon.';
