@@ -177,7 +177,7 @@ html.ld-out .ld-in{animation:ldup .7s cubic-bezier(.7,0,.2,1) forwards}
       <div class="chips"><span class="chip flag"><b><i></i><i></i><i></i></b>Made in Nigeria</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Supabase</span><span class="chip">Tailwind CSS</span><span class="chip">AI-assisted workflow</span></div>
       <div class="cta">
         <a class="btn p mag" href="#contact" data-go="contact">Start a project <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="btn mag" href="https://drive.google.com/file/d/1FwPPEz2Mwc7q_7QIY-ZVPTN49_qdFQS1/view" target="_blank" rel="noopener">View CV</a>
+        <a class="btn mag" href="https://drive.google.com/file/d/1vqWU3YQeAIAWJNfCP5iqfP-JSmBz32nz/view?usp=sharing" target="_blank" rel="noopener">View CV</a>
       </div>
     </div>
     <aside class="id" id="idcard" aria-label="Quick facts">
@@ -560,7 +560,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--saffron)
   <div class="cols">
     <div class="sd">
       <h2>Have something in mind? Let's make it <em class="s">real.</em></h2>
-      <p>Tell me what you're building, who it's for and where it's stuck. Fill in the brief, copy it, and send it to me by email, WhatsApp or LinkedIn.</p>
+      <p>Tell me what you're building, who it's for and where it's stuck. Fill in the brief and send it straight to my inbox, or reach me on WhatsApp or LinkedIn.</p>
       <dl class="facts">
         <div><dt>Based in</dt><dd>Abuja, Nigeria</dd></div>
         <div><dt>Working</dt><dd>Remote, worldwide</dd></div>
@@ -572,13 +572,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--saffron)
     </div>
     <form id="brief" autocomplete="off">
       <div class="f2">
-        <label for="nm">Your name<input id="nm" placeholder="Ada Okafor"></label>
-        <label for="ct">Email or WhatsApp<input id="ct" placeholder="you@company.com"></label>
+        <label for="nm">Your name<input id="nm" name="name" required placeholder="Ada Okafor"></label>
+        <label for="ct">Email or WhatsApp<input id="ct" name="contact" required placeholder="you@company.com"></label>
       </div>
       <label for="ty">What are you after?<select id="ty"><option>A new product or web app</option><option>A website for my business</option><option>Help improving an existing product</option><option>A role or internship</option><option>Something else</option></select></label>
-      <label for="ms">About the project<textarea id="ms" placeholder="What are you building, who is it for, and what does a good launch look like?"></textarea></label>
+      <label for="ms">About the project<textarea id="ms" name="message" required placeholder="What are you building, who is it for, and what does a good launch look like?"></textarea></label>
+      <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="out" id="out" aria-live="polite"></div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn p mag" type="submit" id="cp">Copy my brief</button><span class="note" id="note">Your brief stays in this page until you copy it.</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn p mag" type="submit" id="cp">Send my brief</button><span class="note" id="note">Goes straight to my inbox. I reply within a day or two.</span></div>
     </form>
   </div>
 </div>
@@ -603,7 +604,7 @@ footer a:hover{color:var(--saffron)}
 <script>
 (function(){
   /* Edit these once and the contact area fills in. Empty values stay hidden. */
-  var CONFIG={email:"kolawoleadetola630@gmail.com",whatsapp:"https://wa.me/2348144376914",linkedin:"https://www.linkedin.com/in/kolawole-adetola/",github:"https://github.com/KolaAdetola",cv:"https://drive.google.com/file/d/1FwPPEz2Mwc7q_7QIY-ZVPTN49_qdFQS1/view"};
+  var CONFIG={email:"kolawoleadetola630@gmail.com",whatsapp:"https://wa.me/2348144376914",linkedin:"https://www.linkedin.com/in/kolawole-adetola/",github:"https://github.com/KolaAdetola",cv:"https://drive.google.com/file/d/1vqWU3YQeAIAWJNfCP5iqfP-JSmBz32nz/view?usp=sharing"};
 
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -686,11 +687,27 @@ footer a:hover{color:var(--saffron)}
   /* brief builder */
   var toast=$('#toast'),tt;function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2600)}
   $('#brief').addEventListener('submit',function(e){e.preventDefault();
-    var n=$('#nm').value.trim()||'(name)',ct=$('#ct').value.trim()||'(contact)',ty=$('#ty').value,ms=$('#ms').value.trim()||'(tell me about the project)';
+    var btn=$('#cp'),note=$('#note'),out=$('#out');
+    var n=$('#nm').value.trim(),ct=$('#ct').value.trim(),ty=$('#ty').value,ms=$('#ms').value.trim();
+    if(!n||!ct||!ms){say('Add your name, a way to reach you and a few lines about the project.');return}
+    if($('#hp').value)return; /* bot filled the hidden field */
     var txt='Hi Kola,\n\nI\'m '+n+'. I\'m looking for: '+ty+'.\n\n'+ms+'\n\nReach me at: '+ct;
-    var out=$('#out');out.textContent=txt;out.classList.add('on');
-    var done=function(ok){say(ok?'Brief copied. Paste it wherever you reach me.':'Select the text above and copy it.');$('#note').textContent=ok?'Copied to your clipboard.':'Copy the text above by hand.'};
-    try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(err){done(false)}
+    var data={name:n,contact:ct,looking_for:ty,message:ms,_subject:'New brief from '+n+' (portfolio)',_template:'table'};
+    if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct))data._replyto=ct;
+    btn.disabled=true;btn.textContent='Sending…';note.textContent='Sending your brief…';
+    fetch('https://formsubmit.co/ajax/'+CONFIG.email,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'Send failed');return j})})
+      .then(function(){
+        say('Brief sent. Thank you!');note.textContent='Sent. I\'ll get back to you soon.';
+        out.textContent='';out.classList.remove('on');$('#brief').reset();btn.textContent='Sent ✓';
+        setTimeout(function(){btn.disabled=false;btn.textContent='Send my brief'},4000);
+      })
+      .catch(function(){
+        /* fallback: show the brief and open the visitor's mail app */
+        out.textContent=txt;out.classList.add('on');btn.disabled=false;btn.textContent='Send my brief';
+        note.innerHTML='Couldn\'t send from here. <a href="mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Project brief from '+n)+'&body='+encodeURIComponent(txt)+'" style="text-decoration:underline">Email it instead</a>, or copy the text above.';
+        say('Couldn\'t send. Use the email link below.');
+      });
   });
 })();
 </script>
