@@ -694,5 +694,41 @@ footer a:hover{color:var(--saffron)}
   });
 })();
 </script>
+
+<style>
+.snd{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(251,242,231,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--bone);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:border-color .25s}
+.snd:hover{border-color:var(--bone)}
+.snd[hidden]{display:none}
+.snd .eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.snd .eq i{width:3px;height:30%;border-radius:2px;background:var(--green);transition:height .3s}
+.snd .eq i:nth-child(2){background:var(--gold)}.snd .eq i:nth-child(3){background:var(--ember)}.snd .eq i:nth-child(4){background:var(--saffron)}
+.snd.on .eq i{animation:eq .9s ease-in-out infinite}
+.snd.on .eq i:nth-child(2){animation-delay:-.6s}.snd.on .eq i:nth-child(3){animation-delay:-.3s}.snd.on .eq i:nth-child(4){animation-delay:-.75s}
+@keyframes eq{50%{height:100%}}
+@media (max-width:700px){.snd{right:14px;bottom:14px;padding:0 14px}.snd .lb{display:none}}
+</style>
+<button class="snd" type="button" aria-pressed="false" aria-label="Play theme music"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="lb">Sound off</span></button>
+<audio id="theme" src="assets/Apala (Instrumental)_ Traditional Rhythms, Modern Sound (Official Audio).mp3" loop preload="auto"></audio>
+<script>
+/* Theme music: tries to fade in after the loader; if the browser blocks autoplay, starts on the first tap, click or key press. A visitor who mutes it stays muted on later visits. */
+(function(){
+  var a=document.getElementById('theme'),b=document.querySelector('.snd'),lb=b.querySelector('.lb'),VOL=.30,KEY='kola-sound',fade;
+  var store=function(v){try{localStorage.setItem(KEY,v)}catch(e){}},saved=function(){try{return localStorage.getItem(KEY)}catch(e){return null}};
+  function ui(on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Mute theme music':'Play theme music');lb.textContent=on?'Sound on':'Sound off'}
+  function ramp(to,ms,done){clearInterval(fade);var from=a.volume,t0=performance.now();fade=setInterval(function(){var p=Math.min(1,(performance.now()-t0)/ms);a.volume=from+(to-from)*p;if(p>=1){clearInterval(fade);if(done)done()}},30)}
+  function play(){clearInterval(fade);a.volume=0;return a.play().then(function(){ui(true);ramp(VOL,1500)})}
+  function stop(){ui(false);ramp(0,400,function(){a.pause()})}
+  var evs=['pointerdown','keydown','touchend'];
+  function first(e){unhook();if(e.target.closest&&e.target.closest('.snd'))return;play().catch(function(){})}
+  function hook(){evs.forEach(function(ev){addEventListener(ev,first,true)})}
+  function unhook(){evs.forEach(function(ev){removeEventListener(ev,first,true)})}
+  a.addEventListener('error',function(){b.hidden=true;unhook()});
+  b.addEventListener('click',function(){if(b.classList.contains('on')){store('off');stop()}else{store('on');play().catch(function(){})}});
+  document.addEventListener('visibilitychange',function(){if(!b.classList.contains('on'))return;if(document.hidden)a.pause();else a.play().catch(function(){})});
+  if(saved()==='off')return;
+  hook();
+  setTimeout(function(){if(a.paused)play().then(unhook,function(){})},1000);
+})();
+</script>
 </body>
 </html>
