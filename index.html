@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('ld')</script>
 <title>Kola's portfolio</title>
 <meta name="claude:search" content="Nigerian-themed personal portfolio website with Yoruba adire and aso-oke pattern accents, for Kolawole Adetola (Kola), a full-stack product developer based in Abuja, Nigeria. Scroll through an green and cream landing page with an animated flow-field hero, journey timeline, selected projects (Kupeed, Vywal, CampusOne and more), a toolkit rated honestly, a project process, FAQ and a contact brief builder. Resembles a creative developer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,9 +66,33 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 @media (max-width:700px){.dots{right:6px;gap:15px;padding:12px 6px}.dots button{width:9px;height:9px}.dots button span{display:none}}
 .hero,.manifesto,.about,.journey,.work,.cs,.craft,.proc,.tk,.faq,.contact{scroll-snap-align:start}
 footer{scroll-snap-align:end}
+/* Loader: shown for the first second, then lifts away as the hero headline rises */
+.loader{display:none;position:fixed;inset:0;z-index:1000;background:var(--ink);place-items:center}
+html.ld .loader,html.ld-out .loader{display:grid}
+html.ld,html.ld body{overflow:hidden}
+html.ld .hero *{animation-play-state:paused!important}
+.ld-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+.ld-mark{height:clamp(40px,7vw,64px);animation:sheen 6s linear infinite,ldwipe .9s cubic-bezier(.7,0,.2,1) both}
+@keyframes ldwipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.ld-bar{width:clamp(140px,22vw,220px);height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.ld-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--ember));transform-origin:left;animation:ldfill 1s cubic-bezier(.4,0,.2,1) both}
+@keyframes ldfill{from{transform:scaleX(0)}to{transform:none}}
+.ld-n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mute)}
+html.ld-out .loader{animation:ldout .7s cubic-bezier(.7,0,.2,1) forwards}
+html.ld-out .ld-in{animation:ldup .7s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes ldout{to{clip-path:inset(0 0 100% 0)}}
+@keyframes ldup{to{transform:translateY(-40px);opacity:0}}
 </style>
 </head>
 <body>
+<div class="loader" aria-hidden="true"><div class="ld-in"><span class="mark ld-mark"></span><div class="ld-bar"><i></i></div><span class="ld-n">00</span></div></div>
+<script>
+(function(){var h=document.documentElement;if(!h.classList.contains('ld'))return;
+  var n=document.querySelector('.ld-n'),t0=performance.now();
+  (function tick(t){var p=Math.min(1,((t||t0)-t0)/1000);n.textContent=String(Math.round(p*100)).padStart(2,'0');if(p<1)requestAnimationFrame(tick)})();
+  setTimeout(function(){h.classList.remove('ld');h.classList.add('ld-out');
+    setTimeout(function(){h.classList.remove('ld-out');var l=document.querySelector('.loader');if(l)l.remove()},750)},1000)})();
+</script>
 
 <style>
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
